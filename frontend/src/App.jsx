@@ -84,7 +84,60 @@ const experience = [
   },
 ];
 
+const BLOGGING_REPO_URL = "https://github.com/sonkerlucky5-cmd/Blogging-website";
+const DASHBOARD_REPO_URL = "https://github.com/sonkerlucky5-cmd/Deshboard";
+const INTERIOR_REPO_URL = "https://github.com/sonkerlucky5-cmd/Ram-interior-";
+const VERIFIED_REPOS = [BLOGGING_REPO_URL, DASHBOARD_REPO_URL, INTERIOR_REPO_URL];
+
 const projects = [
+  {
+    title: "Atlas Journal — Blogging Platform",
+    type: "Full-stack build",
+    preview: "atlas-journal",
+    accent: "#f59e0b",
+    description:
+      "A full-stack publishing platform with JWT authentication, complete blog CRUD, image uploads and an AI writing assistant — deployed and live on Vercel.",
+    points: [
+      "Built secure register/login with JWT and create, read, delete and archive flows on Express + MongoDB",
+      "Shipped paginated post feeds, an image upload endpoint and a responsive light/dark UI in React + Vite",
+      "Integrated an OpenAI-powered chat and drafting assistant with a local fallback when no API key is set",
+    ],
+    stack: ["React", "Vite", "Node.js", "Express.js", "MongoDB", "JWT", "OpenAI API"],
+    code: BLOGGING_REPO_URL,
+    live: "https://blogging-website-nine-lime.vercel.app",
+  },
+  {
+    title: "Finance Dashboard",
+    type: "React dashboard",
+    preview: "finance-dashboard",
+    accent: "#38bdf8",
+    description:
+      "A responsive finance dashboard for tracking transactions, income and spending, with interactive charts and role-based views.",
+    points: [
+      "Built balance, income and expense overview cards with balance-trend and category breakdown charts",
+      "Implemented a searchable, filterable and sortable transactions table with an add/edit modal",
+      "Added Viewer/Admin role-based UI and an insights section using React context and plain CSS",
+    ],
+    stack: ["React", "Vite", "Recharts", "Context API", "CSS"],
+    code: DASHBOARD_REPO_URL,
+    live: "https://deshboard-two.vercel.app",
+  },
+  {
+    title: "Ram Interior — Business Website",
+    type: "Client website",
+    preview: "ram-interior",
+    accent: "#c08457",
+    description:
+      "The official site for a Lucknow furniture and interior studio, with product galleries, service pages and WhatsApp-first lead capture.",
+    points: [
+      "Built responsive Home, About, Products, Services, Portfolio and Contact pages with TanStack Start routing",
+      "Showcased 480+ delivered projects through a curated work gallery and detailed product categories",
+      "Added WhatsApp enquiries, a Google Maps location block and on-page SEO with a generated sitemap",
+    ],
+    stack: ["TypeScript", "React", "TanStack Start", "Tailwind CSS", "shadcn/ui", "Netlify"],
+    code: INTERIOR_REPO_URL,
+    live: "https://6a4a5401dfc4fa8b3db1fcf8--unique-faun-1931fc.netlify.app/",
+  },
   {
     title: "Full Stack E-Commerce Application",
     type: "Full-stack build",
@@ -262,7 +315,16 @@ const App = () => {
   const refreshProjectsFromDb = () => {
     getProjects().then((backendProjects) => {
       if (backendProjects && backendProjects.length > 0) {
-        setProjectList(backendProjects);
+        // Keep verified GitHub projects visible even if they are not seeded in PostgreSQL yet.
+        const normalizedCode = (url = "") => url.replace(/\/+$/, "").toLowerCase();
+        const missingVerifiedProjects = projects.filter(
+          (project) =>
+            VERIFIED_REPOS.includes(project.code) &&
+            !backendProjects.some(
+              (backendProject) => normalizedCode(backendProject.code) === normalizedCode(project.code)
+            )
+        );
+        setProjectList([...missingVerifiedProjects, ...backendProjects]);
       }
     });
   };
