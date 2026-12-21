@@ -117,7 +117,7 @@ const Projects = ({ projects, motionEase }) => {
                 </div>
 
                 <div className="project-links">
-                  {project.code && (
+                  {!project.live && project.code && (
                     <a
                       href={project.code}
                       target="_blank"

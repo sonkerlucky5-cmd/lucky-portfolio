@@ -51,7 +51,7 @@ const expertise = [
   {
     icon: Server,
     title: "Ex-SDE",
-    text: "Ex-SDE at VorldX Industries Private Limited (Jun 2026 — Oct 2026).",
+    text: "Ex-SDE at VorldX Industries Private Limited (Jun 2026 — Nov 2026).",
   },
 ];
 
@@ -59,7 +59,7 @@ const experience = [
   {
     role: "Software Development Engineer (Ex-SDE)",
     company: "VorldX Industries Private Limited · Lucknow",
-    period: "Jun 2026 — Oct 2026",
+    period: "Jun 2026 — Nov 2026",
     status: "past",
     summary:
       "Built responsive, scalable web applications with the MERN stack, from data model to interface.",
@@ -87,13 +87,55 @@ const experience = [
 const BLOGGING_REPO_URL = "https://github.com/sonkerlucky5-cmd/Blogging-website";
 const DASHBOARD_REPO_URL = "https://github.com/sonkerlucky5-cmd/Deshboard";
 const INTERIOR_REPO_URL = "https://github.com/sonkerlucky5-cmd/Ram-interior-";
-const VERIFIED_REPOS = [BLOGGING_REPO_URL, DASHBOARD_REPO_URL, INTERIOR_REPO_URL];
+const HEALTH_APP_REPO_URL = "https://github.com/sonkerlucky5-cmd/Health_app";
+const SHIVSHAKTI_LIVE_URL = "https://shivshaktihealings.com/";
+const VERIFIED_REPOS = [
+  BLOGGING_REPO_URL,
+  DASHBOARD_REPO_URL,
+  INTERIOR_REPO_URL,
+  HEALTH_APP_REPO_URL,
+];
 
 const projects = [
+  {
+    title: "Shiv Shakti Healings — Astrology Platform",
+    type: "Client website",
+    preview: "shivshaktihealings",
+    image: "/projects/shivshakti-healings.png",
+    accent: "#d4af37",
+    description:
+      "A celestial Vedic astrology and spiritual healing platform with consultation booking, multi-currency product showcase, interactive zodiac insights and WhatsApp-first enquiries.",
+    points: [
+      "Built multi-page React + Vite SPA covering Services, Astrologers, About, Products, Articles, Login and Consultation Booking",
+      "Added INR/USD currency switching, interactive zodiac & cosmic insight sections, and a 4-step session booking flow",
+      "Integrated authentic spiritual product catalog with inquiry links and a floating WhatsApp consultation button",
+    ],
+    stack: ["React", "Vite", "JavaScript", "CSS", "SEO"],
+    code: "",
+    live: SHIVSHAKTI_LIVE_URL,
+  },
+  {
+    title: "NeuroHealth AI — Health Risk App",
+    type: "AI / ML app",
+    preview: "neurohealth-ai",
+    image: "/projects/neurohealth-ai.png",
+    accent: "#4a8fe7",
+    description:
+      "A Streamlit health-screening demo with Diabetes, Heart and Liver prediction modules plus Gemini Vision report upload to auto-fill patient vitals.",
+    points: [
+      "Built three interactive diagnostic modules — Diabetes Detection, Heart Health Scan and Liver Function Test — with a dark glassmorphic UI",
+      "Integrated Google Gemini Vision (gemini-2.5-flash) and Pillow to extract vitals from uploaded or camera-captured lab report images",
+      "Trained and serialized three demo Scikit-learn LogisticRegression models (.pkl), deployed live on Streamlit Community Cloud",
+    ],
+    stack: ["Python", "Streamlit", "Scikit-learn", "Gemini API", "Pillow"],
+    code: HEALTH_APP_REPO_URL,
+    live: "https://healthapp-uhxfdu7rhu58wcjtgdbwrg.streamlit.app/",
+  },
   {
     title: "Atlas Journal — Blogging Platform",
     type: "Full-stack build",
     preview: "atlas-journal",
+    image: "/projects/atlas-journal.png",
     accent: "#f59e0b",
     description:
       "A full-stack publishing platform with JWT authentication, complete blog CRUD, image uploads and an AI writing assistant — deployed and live on Vercel.",
@@ -110,6 +152,7 @@ const projects = [
     title: "Finance Dashboard",
     type: "React dashboard",
     preview: "finance-dashboard",
+    image: "/projects/finance-dashboard.png",
     accent: "#38bdf8",
     description:
       "A responsive finance dashboard for tracking transactions, income and spending, with interactive charts and role-based views.",
@@ -126,6 +169,7 @@ const projects = [
     title: "Ram Interior — Business Website",
     type: "Client website",
     preview: "ram-interior",
+    image: "/projects/ram-interior.png",
     accent: "#c08457",
     description:
       "The official site for a Lucknow furniture and interior studio, with product galleries, service pages and WhatsApp-first lead capture.",
@@ -317,13 +361,21 @@ const App = () => {
       if (backendProjects && backendProjects.length > 0) {
         // Keep verified GitHub projects visible even if they are not seeded in PostgreSQL yet.
         const normalizedCode = (url = "") => url.replace(/\/+$/, "").toLowerCase();
-        const missingVerifiedProjects = projects.filter(
-          (project) =>
-            VERIFIED_REPOS.includes(project.code) &&
-            !backendProjects.some(
-              (backendProject) => normalizedCode(backendProject.code) === normalizedCode(project.code)
-            )
-        );
+        const missingVerifiedProjects = projects.filter((project) => {
+          const isVerified =
+            VERIFIED_REPOS.includes(project.code) ||
+            project.live === SHIVSHAKTI_LIVE_URL;
+          if (!isVerified) return false;
+          return !backendProjects.some(
+            (backendProject) =>
+              (project.code &&
+                normalizedCode(backendProject.code) ===
+                  normalizedCode(project.code)) ||
+              (project.live &&
+                normalizedCode(backendProject.live) ===
+                  normalizedCode(project.live))
+          );
+        });
         setProjectList([...missingVerifiedProjects, ...backendProjects]);
       }
     });

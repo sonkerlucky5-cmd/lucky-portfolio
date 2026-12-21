@@ -18,9 +18,12 @@
 }
 
 @keyframes bgPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     background: radial-gradient(ellipse at center, #1a1a2e 0%, #0f0f23 50%, #000000 100%);
   }
+
   50% {
     background: radial-gradient(ellipse at center, #1e1e3f 0%, #12122a 50%, #000000 100%);
   }
@@ -125,23 +128,24 @@
   .cursive-text-wrap {
     padding: 1rem;
   }
-  
+
   .cursive-path-text,
   .cursive-path-text-fill {
     font-size: clamp(60px, 18vw, 120px);
   }
-  
+
   .cursive-subtitle {
     font-size: clamp(16px, 6vw, 28px);
   }
 }
 
 @media (max-width: 480px) {
+
   .cursive-path-text,
   .cursive-path-text-fill {
     font-size: clamp(45px, 20vw, 90px);
   }
-  
+
   .cursive-subtitle {
     font-size: clamp(14px, 7vw, 24px);
   }
@@ -151,24 +155,24 @@
   .cursive-bg {
     animation: none;
   }
-  
+
   .cursive-path-text {
     stroke-dasharray: none;
     stroke-dashoffset: 0;
     animation: none;
     stroke: #ffffff;
   }
-  
+
   .cursive-path-text-fill {
     opacity: 1;
     animation: none;
   }
-  
+
   .cursive-subtitle {
     opacity: 0.7;
     animation: none;
   }
-  
+
   .cursive-preloader.is-exit .cursive-curtain {
     transition: transform 0.8s ease;
   }

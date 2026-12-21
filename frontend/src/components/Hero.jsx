@@ -244,7 +244,7 @@ const Hero = ({
         </div>
         <p className="panel-eyebrow">EXPERIENCE</p>
         <h3>
-          Ex-SDE at VorldX Industries Private Limited (Jun – Oct 2026) — built full-stack products, APIs, and applied AI systems.
+          Ex-SDE at VorldX Industries Private Limited (Jun – Nov 2026) — built full-stack products, APIs, and applied AI systems.
         </h3>
         <ul>
           <li>
