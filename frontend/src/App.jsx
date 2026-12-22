@@ -89,6 +89,7 @@ const DASHBOARD_REPO_URL = "https://github.com/sonkerlucky5-cmd/Deshboard";
 const INTERIOR_REPO_URL = "https://github.com/sonkerlucky5-cmd/Ram-interior-";
 const HEALTH_APP_REPO_URL = "https://github.com/sonkerlucky5-cmd/Health_app";
 const SHIVSHAKTI_LIVE_URL = "https://shivshaktihealings.com/";
+const CLIENT_NETLIFY_LIVE_URL = "https://splendid-beignet-6c83b7.netlify.app/";
 const VERIFIED_REPOS = [
   BLOGGING_REPO_URL,
   DASHBOARD_REPO_URL,
@@ -113,6 +114,23 @@ const projects = [
     stack: ["React", "Vite", "JavaScript", "CSS", "SEO"],
     code: "",
     live: SHIVSHAKTI_LIVE_URL,
+  },
+  {
+    title: "Arys Graphix — Designer Portfolio",
+    type: "Client website",
+    preview: "arys-graphix",
+    image: "/projects/arys-graphix.png",
+    accent: "#ffffff",
+    description:
+      "A dark-themed graphic design portfolio for Aryan Sonkar (Arys Graphix), showcasing Social Media Posts, YouTube Thumbnails, Posters, Print Media and AI Designs with direct WhatsApp contact.",
+    points: [
+      "Built responsive React + Vite SPA with smooth marquee strip, Tools section and categorized anchor-linked showcase galleries",
+      "Displayed 24+ clickable design works across Social Media, Thumbnails, Posters, Brochures, Book/Magazine Covers and AI Concepts",
+      "Added direct WhatsApp, Email, Instagram and LinkedIn contact actions, deployed live on Netlify",
+    ],
+    stack: ["React", "Vite", "JavaScript", "CSS", "Netlify"],
+    code: "",
+    live: CLIENT_NETLIFY_LIVE_URL,
   },
   {
     title: "NeuroHealth AI — Health Risk App",
@@ -181,70 +199,6 @@ const projects = [
     stack: ["TypeScript", "React", "TanStack Start", "Tailwind CSS", "shadcn/ui", "Netlify"],
     code: INTERIOR_REPO_URL,
     live: "https://6a4a5401dfc4fa8b3db1fcf8--unique-faun-1931fc.netlify.app/",
-  },
-  {
-    title: "Full Stack E-Commerce Application",
-    type: "Full-stack build",
-    preview: "ecommerce-app",
-    accent: "#da5f36",
-    description:
-      "A complete production storefront with JWT authentication, product and cart APIs, and an order flow designed for real buyers.",
-    points: [
-      "Architected secure JWT authentication and 12+ REST API endpoints for products, cart, and orders",
-      "Modeled a high-performance MongoDB schema handling 500+ records, cutting page load times by 25%",
-      "Engineered responsive React.js UI with smooth state management and checkout integration",
-    ],
-    stack: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "JWT"],
-    code: "https://github.com/sonkerlucky5-cmd",
-    live: "",
-  },
-  {
-    title: "Shopify Store Customization",
-    type: "E-commerce",
-    preview: "shopify-store",
-    accent: "#95bf47",
-    description:
-      "Theme and checkout work for live storefronts — custom sections in Liquid, app integrations and mobile-first polish.",
-    points: [
-      "Customised 3+ Shopify themes using Liquid, HTML, CSS, and modern JavaScript",
-      "Configured 5+ third-party Shopify apps to streamline conversion funnels",
-      "Optimized checkout flows and reduced mobile friction points to prevent cart abandonment",
-    ],
-    stack: ["Shopify", "Liquid", "HTML", "CSS", "JavaScript"],
-    code: "https://github.com/sonkerlucky5-cmd",
-    live: "",
-  },
-  {
-    title: "AI/ML Analytics Pipeline",
-    type: "Data / ML",
-    preview: "analytics-pipeline",
-    accent: "#7c5cff",
-    description:
-      "High-throughput Python pipeline that cleans and prepares messy multi-source records, transforming them for scikit-learn statistical analysis and predictions.",
-    points: [
-      "Automated cleaning and preprocessing pipelines for 5,000+ complex records",
-      "Cut manual processing time by 40% utilizing accelerated vector operations in NumPy and Polars",
-      "Structured predictive analysis workflows with Pandas and Scikit-learn",
-    ],
-    stack: ["Python", "NumPy", "Pandas", "Polars", "Scikit-learn"],
-    code: "https://github.com/sonkerlucky5-cmd",
-    live: "",
-  },
-  {
-    title: "Full-Stack Portfolio & Analytics Platform",
-    type: "Full-stack build",
-    preview: "portfolio-platform",
-    accent: "#0ea5e9",
-    description:
-      "Personal developer portfolio and visitor analytics engine built with React 19, Node.js, Express, and PostgreSQL with rate-limited inquiry channels.",
-    points: [
-      "Integrated PostgreSQL relational database with automatic table migrations and data seeding",
-      "Built interactive contact inquiry system with anti-spam rate limiting and automated email alerts",
-      "Tracked live visitor statistics and ATS resume downloads with sub-100ms API response times",
-    ],
-    stack: ["React 19", "Node.js", "Express.js", "PostgreSQL", "Framer Motion", "Tailwind CSS"],
-    code: "https://github.com/sonkerlucky5-cmd/Portfolio",
-    live: "",
   },
 ];
 
@@ -364,7 +318,8 @@ const App = () => {
         const missingVerifiedProjects = projects.filter((project) => {
           const isVerified =
             VERIFIED_REPOS.includes(project.code) ||
-            project.live === SHIVSHAKTI_LIVE_URL;
+            project.live === SHIVSHAKTI_LIVE_URL ||
+            project.live === CLIENT_NETLIFY_LIVE_URL;
           if (!isVerified) return false;
           return !backendProjects.some(
             (backendProject) =>
