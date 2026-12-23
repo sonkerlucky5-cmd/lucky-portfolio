@@ -14,11 +14,12 @@ import {
   deleteMessage,
 } from "../controllers/contactController.js";
 import { requireAdminAuth } from "../middleware/authMiddleware.js";
+import { authLimiter } from "../middleware/rateLimiter.js";
 
 const router = express.Router();
 
-// Public Admin Login
-router.post("/login", adminLogin);
+// Public Admin Login (rate-limited)
+router.post("/login", authLimiter, adminLogin);
 
 // Protected Admin Routes (Requires Bearer token)
 router.use(requireAdminAuth);

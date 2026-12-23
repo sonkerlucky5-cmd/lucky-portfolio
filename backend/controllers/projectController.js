@@ -3,7 +3,7 @@ import { query } from "../config/db.js";
 export const getAllProjects = async (req, res, next) => {
   try {
     const sql = `
-      SELECT id, title, type, preview, accent, description, points, stack, code, live, featured,
+      SELECT id, title, type, preview, image, accent, description, points, stack, code, live, featured,
              created_at AS "createdAt", updated_at AS "updatedAt"
       FROM projects
       ORDER BY order_index ASC, id ASC;
@@ -24,7 +24,7 @@ export const getProjectById = async (req, res, next) => {
     const { id } = req.params;
 
     const sql = `
-      SELECT id, title, type, preview, accent, description, points, stack, code, live, featured,
+      SELECT id, title, type, preview, image, accent, description, points, stack, code, live, featured,
              created_at AS "createdAt", updated_at AS "updatedAt"
       FROM projects
       WHERE id = $1;
@@ -43,7 +43,7 @@ export const getProjectById = async (req, res, next) => {
 
 export const createProject = async (req, res, next) => {
   try {
-    const { title, type, preview, accent, description, points, stack, code, live, featured } =
+    const { title, type, preview, image, accent, description, points, stack, code, live, featured } =
       req.body;
 
     if (!title || !description) {
@@ -57,6 +57,7 @@ export const createProject = async (req, res, next) => {
       title,
       type: type || "Full-stack build",
       preview: preview || "project-preview",
+      image: image || "",
       accent: accent || "#da5f36",
       description,
       points: Array.isArray(points) ? points : [],
@@ -67,15 +68,16 @@ export const createProject = async (req, res, next) => {
     };
 
     const sql = `
-      INSERT INTO projects (title, type, preview, accent, description, points, stack, code, live, featured)
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-      RETURNING id, title, type, preview, accent, description, points, stack, code, live, featured,
+      INSERT INTO projects (title, type, preview, image, accent, description, points, stack, code, live, featured)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+      RETURNING id, title, type, preview, image, accent, description, points, stack, code, live, featured,
                 created_at AS "createdAt";
     `;
     const result = await query(sql, [
       payload.title,
       payload.type,
       payload.preview,
+      payload.image,
       payload.accent,
       payload.description,
       payload.points,

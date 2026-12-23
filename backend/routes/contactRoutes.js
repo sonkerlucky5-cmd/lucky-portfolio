@@ -6,13 +6,17 @@ import {
   deleteMessage,
 } from "../controllers/contactController.js";
 import { contactLimiter } from "../middleware/rateLimiter.js";
+import { requireAdminAuth } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
+// Public contact form submission (rate-limited)
 router.post("/", contactLimiter, submitContactMessage);
-router.get("/", getContactMessages);
-router.patch("/:id/read", markMessageRead);
-router.delete("/:id", deleteMessage);
+
+// Protected admin-only contact management endpoints
+router.get("/", requireAdminAuth, getContactMessages);
+router.patch("/:id/read", requireAdminAuth, markMessageRead);
+router.delete("/:id", requireAdminAuth, deleteMessage);
 
 export default router;
 

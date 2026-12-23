@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { query } from "../config/db.js";
 import { generateAdminToken } from "../middleware/authMiddleware.js";
 
@@ -5,16 +6,29 @@ import { generateAdminToken } from "../middleware/authMiddleware.js";
 export const adminLogin = async (req, res, next) => {
   try {
     const { password } = req.body;
-    const adminPassword = process.env.ADMIN_PASSWORD || "lucky@2026";
+    const adminPassword = process.env.ADMIN_PASSWORD;
 
-    if (!password) {
+    if (!adminPassword) {
+      return res.status(503).json({
+        success: false,
+        message: "Admin authentication is not configured on the server.",
+      });
+    }
+
+    if (!password || typeof password !== "string") {
       return res.status(400).json({
         success: false,
         message: "Please provide the admin password.",
       });
     }
 
-    if (password !== adminPassword) {
+    const inputBuf = Buffer.from(password);
+    const expectedBuf = Buffer.from(adminPassword);
+    const isMatch =
+      inputBuf.length === expectedBuf.length &&
+      crypto.timingSafeEqual(inputBuf, expectedBuf);
+
+    if (!isMatch) {
       return res.status(401).json({
         success: false,
         message: "Invalid admin password. Access denied.",
@@ -65,8 +79,7 @@ export const getAdminOverview = async (req, res, next) => {
         database: {
           status: "connected",
           type: "PostgreSQL",
-          name: "portfolio_db",
-          host: "localhost:5432",
+          mode: process.env.DATABASE_URL ? "cloud" : "local",
         },
         counts: {
           totalProjects: parseInt(projectCount.rows[0].count, 10),

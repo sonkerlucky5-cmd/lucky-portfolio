@@ -35,10 +35,17 @@ export const connectDB = async () => {
         connectionString.includes("sslmode=require"))) ||
     process.env.PGSSL === "true";
 
+  const isVerifyFull =
+    connectionString && connectionString.includes("sslmode=verify-full");
+
+  const sslConfig = isCloudDb
+    ? { rejectUnauthorized: isVerifyFull ? true : false }
+    : false;
+
   const config = connectionString
     ? {
         connectionString,
-        ssl: isCloudDb ? { rejectUnauthorized: false } : false,
+        ssl: sslConfig,
         connectionTimeoutMillis: 5000,
       }
     : {
@@ -47,7 +54,7 @@ export const connectDB = async () => {
         database,
         password,
         port,
-        ssl: isCloudDb ? { rejectUnauthorized: false } : false,
+        ssl: sslConfig,
         connectionTimeoutMillis: 5000,
       };
 
