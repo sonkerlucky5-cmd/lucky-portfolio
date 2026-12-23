@@ -304,35 +304,24 @@ const App = () => {
     if (typeof window === "undefined") return false;
     return !(/Lighthouse|HeadlessChrome|Chrome-Lighthouse|PageSpeed/i.test(navigator.userAgent) || window.location.search.includes("lighthouse"));
   });
-  const [projectList, setProjectList] = useState(projects);
+  const [projectList, setProjectList] = useState([]);
+  const [projectsError, setProjectsError] = useState(null);
+  const [projectsLoading, setProjectsLoading] = useState(true);
   const [experienceList, setExperienceList] = useState(experience);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [legalModal, setLegalModal] = useState({ isOpen: false, tab: "privacy" });
   const [isNotFound, setIsNotFound] = useState(false);
 
   const refreshProjectsFromDb = () => {
+    setProjectsLoading(true);
+    setProjectsError(null);
     getProjects().then((backendProjects) => {
-      if (backendProjects && backendProjects.length > 0) {
-        // Keep verified GitHub projects visible even if they are not seeded in PostgreSQL yet.
-        const normalizedCode = (url = "") => url.replace(/\/+$/, "").toLowerCase();
-        const missingVerifiedProjects = projects.filter((project) => {
-          const isVerified =
-            VERIFIED_REPOS.includes(project.code) ||
-            project.live === SHIVSHAKTI_LIVE_URL ||
-            project.live === CLIENT_NETLIFY_LIVE_URL;
-          if (!isVerified) return false;
-          return !backendProjects.some(
-            (backendProject) =>
-              (project.code &&
-                normalizedCode(backendProject.code) ===
-                  normalizedCode(project.code)) ||
-              (project.live &&
-                normalizedCode(backendProject.live) ===
-                  normalizedCode(project.live))
-          );
-        });
-        setProjectList([...missingVerifiedProjects, ...backendProjects]);
+      if (backendProjects === null) {
+        setProjectsError("Unable to load projects from the API right now.");
+      } else {
+        setProjectList(backendProjects);
       }
+      setProjectsLoading(false);
     });
   };
 
@@ -722,7 +711,12 @@ const App = () => {
               </div>
             </section>
 
-            <Projects projects={projectList} motionEase={motionEase} />
+            <Projects
+              projects={projectList}
+              loading={projectsLoading}
+              error={projectsError}
+              motionEase={motionEase}
+            />
             <Contact
               motionEase={motionEase}
               mailtoUrl={mailtoUrl}

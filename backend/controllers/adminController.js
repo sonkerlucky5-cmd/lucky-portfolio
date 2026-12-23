@@ -101,7 +101,7 @@ export const getAdminOverview = async (req, res, next) => {
 export const adminGetProjects = async (req, res, next) => {
   try {
     const result = await query(
-      `SELECT id, title, type, preview, accent, description, points, stack, code, live, featured,
+      `SELECT id, title, type, preview, image, accent, description, points, stack, code, live, featured,
               order_index AS "orderIndex", created_at AS "createdAt", updated_at AS "updatedAt"
        FROM projects
        ORDER BY order_index ASC, id ASC;`

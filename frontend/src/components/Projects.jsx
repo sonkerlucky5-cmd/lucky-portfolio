@@ -4,7 +4,7 @@ import { ArrowUpRight, ExternalLink, Github, Lock, Terminal } from "lucide-react
 const MotionDiv = motion.div;
 const MotionArticle = motion.article;
 
-const Projects = ({ projects, motionEase }) => {
+const Projects = ({ projects, loading, error, motionEase }) => {
   return (
     <section id="projects" className="section">
       <MotionDiv
@@ -20,6 +20,24 @@ const Projects = ({ projects, motionEase }) => {
           Each build covers the data model, the API, and the interface — engineered for scalability and real users.
         </p>
       </MotionDiv>
+
+      {loading && (
+        <p className="projects-status" role="status">
+          Loading projects...
+        </p>
+      )}
+
+      {!loading && error && (
+        <p className="projects-status projects-error" role="alert">
+          {error}
+        </p>
+      )}
+
+      {!loading && !error && projects.length === 0 && (
+        <p className="projects-status" role="status">
+          No projects found.
+        </p>
+      )}
 
       <div className="projects-grid">
         {projects.map((project, index) => (
