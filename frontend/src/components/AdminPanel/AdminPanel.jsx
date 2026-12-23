@@ -303,7 +303,7 @@ const AdminPanel = ({ isOpen, onClose, onRefreshProjects, onRefreshProfile }) =>
                 <div className="admin-input-wrap">
                   <input
                     type={showPassword ? "text" : "password"}
-                    placeholder="Enter admin password (e.g. lucky@2026)"
+                    placeholder="Enter admin password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
@@ -317,7 +317,6 @@ const AdminPanel = ({ isOpen, onClose, onRefreshProjects, onRefreshProfile }) =>
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
                 </div>
-                <small className="admin-tip">Default configured key: <code>lucky@2026</code></small>
               </div>
 
               <div className="admin-login-actions">

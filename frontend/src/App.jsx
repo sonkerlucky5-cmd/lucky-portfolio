@@ -120,7 +120,7 @@ const projects = [
     type: "Client website",
     preview: "arys-graphix",
     image: "/projects/arys-graphix.png",
-    accent: "#ffffff",
+    accent: "#8b5cf6",
     description:
       "A dark-themed graphic design portfolio for Aryan Sonkar (Arys Graphix), showcasing Social Media Posts, YouTube Thumbnails, Posters, Print Media and AI Designs with direct WhatsApp contact.",
     points: [
